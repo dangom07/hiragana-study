@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fa">
+<title>Hiragana — 일본어 집중 학습</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#18212f;--muted:#778294;--line:#e7ebf0;--accent:#315efb;--soft:#edf1ff;--good:#16845b;--bad:#c44747}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent} .wrap{max-width:900px;margin:auto;padding:22px 18px 50px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.brand{font-weight:800;letter-spacing:-.5px;font-size:18px}.brand span{color:var(--accent)}.streak{font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);padding:9px 12px;border-radius:30px}
+.hero{background:#172338;color:#fff;border-radius:24px;padding:26px;margin-bottom:20px;position:relative;overflow:hidden}.hero:after{content:"あ";position:absolute;right:24px;top:-20px;font-size:170px;color:#ffffff0d;font-weight:800}.eyebrow{font-size:11px;letter-spacing:1.5px;color:#aebce0;font-weight:700}.hero h1{font-size:29px;line-height:1.2;margin:10px 0}.hero p{color:#c4ccda;font-size:14px;margin:0 0 20px}.progressline{height:7px;background:#ffffff24;border-radius:10px;overflow:hidden;max-width:440px}.progressline i{display:block;height:100%;background:#8da6ff;width:0%;border-radius:10px}.progressmeta{font-size:12px;color:#c4ccda;margin-top:8px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:18px 0 20px;padding-bottom:4px}.tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:12px;padding:11px 15px;white-space:nowrap;font-size:13px;font-weight:650}.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.panel{display:none}.panel.active{display:block}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:8px 0 14px}.sectionhead h2{font-size:20px;margin:0}.sectionhead p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:13px}.rowhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.rowhead strong{font-size:14px}.small{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.kana{border:1px solid var(--line);background:#fff;border-radius:13px;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:.15s}.kana:active{transform:scale(.97)}.kana .jp{font-size:27px;font-weight:650}.kana .ro{font-size:11px;color:var(--muted)}.kana.learned{background:var(--soft);border-color:#cbd5ff}.kana.learned .ro{color:var(--accent)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:#fff;font-weight:700}.btn.secondary{background:#f0f2f6;color:#344054}.btn:disabled{opacity:.45;cursor:not-allowed}
+.studybox{text-align:center;padding:28px 18px}.bigkana{font-size:86px;font-weight:700;line-height:1.2;margin:8px}.pronounce{font-size:19px;color:var(--muted);margin:8px}.hint{font-size:13px;color:var(--muted);margin-top:14px}.quiztop{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:12px}.question{font-size:76px;text-align:center;font-weight:700;padding:22px 0}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.choice{padding:17px;border:1px solid var(--line);background:#fff;border-radius:14px;font-size:19px;font-weight:650}.choice.correct{border-color:var(--good);background:#eaf7f1;color:var(--good)}.choice.wrong{border-color:var(--bad);background:#fff0f0;color:var(--bad)}.feedback{min-height:25px;text-align:center;font-size:14px;margin:14px 0 4px;font-weight:650}.word{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.word:last-child{border:0}.wordjp{font-size:22px;font-weight:700}.wordmeaning{font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f7f8fb;border-radius:14px;padding:14px}.stat b{font-size:23px;display:block}.stat span{font-size:11px;color:var(--muted)}
+footer{text-align:center;color:#9aa3b1;font-size:11px;margin-top:30px}
+@media(min-width:650px){.wrap{padding:30px 28px 60px}.hero{padding:34px}.grid{grid-template-columns:repeat(10,minmax(0,1fr))}.kana{min-height:88px}.bigkana{font-size:100px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">HIRA<span>GANA</span> / STUDY</div><div class="streak">✦ 오늘도 10분 일본어</div></header>
+<section class="hero"><div class="eyebrow">JAPANESE · QUICK START</div><h1>히라가나, 빠르게<br>내 것으로 만들기.</h1><p>46개 기본 글자를 익히고, 바로 퀴즈로 확인해 보세요.</p><div class="progressline"><i id="heroBar"></i></div><div class="progressmeta" id="heroMeta">학습 완료 0 / 46</div></section>
+<nav class="tabs">
+<button class="tab active" data-tab="learn">문자 학습</button><button class="tab" data-tab="study">집중 암기</button><button class="tab" data-tab="quiz">퀴즈</button><button class="tab" data-tab="words">단어 연습</button><button class="tab" data-tab="record">내 기록</button>
+</nav>
+<section id="learn" class="panel active">
+<div class="sectionhead"><div><h2>히라가나 46자</h2><p>글자를 누르면 학습 완료로 표시됩니다.</p></div><span class="small" id="learnCount">0 / 46 완료</span></div>
+<div id="kanaGroups"></div>
+</section>
+<section id="study" class="panel">
+<div class="sectionhead"><div><h2>집중 암기 모드</h2><p>한 글자씩 보고 소리 내어 읽어보세요.</p></div><span class="small" id="studyIndex">1 / 46</span></div>
+<div class="card studybox"><div class="small">오늘의 글자</div><div class="bigkana" id="studyKana">あ</div><div class="pronounce" id="studyRo">a · 아</div><div class="hint">글자를 읽은 뒤 정답을 확인하거나 다음 글자로 넘어가세요.</div><div class="actions" style="justify-content:center"><button class="btn secondary" id="reveal">발음 다시 보기</button><button class="btn" id="markLearned">외웠어요 ✓</button><button class="btn secondary" id="nextStudy">다음 글자 →</button></div></div>
+</section>
+<section id="quiz" class="panel">
+<div class="sectionhead"><div><h2>실전 퀴즈</h2><p>일본어 글자를 보고 알맞은 발음을 고르세요.</p></div></div>
+<div class="card"><div class="quiztop"><span id="quizMode">일본어 → 발음</span><span id="quizScore">정답 0 · 오답 0</span></div><div class="question" id="quizQuestion">あ</div><div class="choices" id="quizChoices"></div><div class="feedback" id="quizFeedback">정답을 선택하세요.</div><div class="actions"><button class="btn secondary" id="switchMode">방향 바꾸기</button><button class="btn" id="nextQuestion">다음 문제 →</button></div></div>
+</section>
+<section id="words" class="panel">
+<div class="sectionhead"><div><h2>기초 단어 읽기</h2><p>배운 글자가 실제 단어에서 어떻게 쓰이는지 확인하세요.</p></div></div>
+<div class="card" id="wordList"></div>
+</section>
+<section id="record" class="panel">
+<div class="sectionhead"><div><h2>나의 학습 기록</h2><p>이 기기 브라우저에 자동 저장됩니다.</p></div></div>
+<div class="card"><div class="stats"><div class="stat"><b id="statLearned">0</b><span>외운 글자</span></div><div class="stat"><b id="statAccuracy">—</b><span>퀴즈 정답률</span></div><div class="stat"><b id="statAttempts">0</b><span>퀴즈 횟수</span></div></div><div style="margin-top:18px"><div class="rowhead"><strong>전체 진도</strong><span class="small" id="recordPercent">0%</span></div><div class="progressline" style="background:#edf0f5"><i id="recordBar" style="background:var(--accent)"></i></div></div><div class="actions"><button class="btn secondary" id="reset">학습 기록 초기화</button></div></div>
+</section>
+<footer>Hiragana Study · 기본 히라가나 46자 · 진행 상황은 현재 기기에 저장됩니다.</footer>
+</div>
+<script>
+const groups=[
+["あ행", [["あ","a","아"],["い","i","이"],["う","u","우"],["え","e","에"],["お","o","오"]]],
+["か행", [["か","ka","카"],["き","ki","키"],["く","ku","쿠"],["け","ke","케"],["こ","ko","코"]]],
+["さ행", [["さ","sa","사"],["し","shi","시"],["す","su","스"],["せ","se","세"],["そ","so","소"]]],
+["た행", [["た","ta","타"],["ち","chi","치"],["つ","tsu","츠"],["て","te","테"],["と","to","토"]]],
+["な행", [["な","na","나"],["に","ni","니"],["ぬ","nu","누"],["ね","ne","네"],["の","no","노"]]],
+["は행", [["は","ha","하"],["ひ","hi","히"],["ふ","fu","후"],["へ","he","헤"],["ほ","ho","호"]]],
+["ま행", [["ま","ma","마"],["み","mi","미"],["む","mu","무"],["め","me","메"],["も","mo","모"]]],
+["や행", [["や","ya","야"],["ゆ","yu","유"],["よ","yo","요"]]],
+["ら행", [["ら","ra","라"],["り","ri","리"],["る","ru","루"],["れ","re","레"],["ろ","ro","로"]]],
+["わ행", [["わ","wa","와"],["を","wo","오(조사)"],["ん","n","응/ㄴ"]]]
+];
+const all=groups.flatMap(g=>g[1]);
+const words=[["さくら","사쿠라","벚꽃"],["ねこ","네코","고양이"],["いぬ","이누","개"],["すし","스시","초밥"],["やま","야마","산"],["そら","소라","하늘"],["はな","하나","꽃"],["くるま","쿠루마","자동차"],["たまご","타마고","달걀"],["みず","미즈","물"]];
+const defaultSaved={learned:[],right:0,wrong:0};
+function loadSaved(){try{const raw=window.localStorage.getItem("hiraganaStudyV1");return raw?{...defaultSaved,...JSON.parse(raw)}:{...defaultSaved};}catch(e){return {...defaultSaved};}}
+let saved=loadSaved();
+function safeSave(){try{window.localStorage.setItem("hiraganaStudyV1",JSON.stringify(saved));}catch(e){/* 미리보기 등 저장이 제한된 환경에서는 현재 실행 중에만 유지 */}}
+let studyPos=0,quizItem=null,quizMode=0,answered=false;
+const $=id=>document.getElementById(id);
+function persist(){safeSave();updateStats()}
+function updateStats(){let n=saved.learned.length,p=Math.round(n/46*100),total=saved.right+saved.wrong;$("heroBar").style.width=p+"%";$("heroMeta").textContent=`학습 완료 ${n} / 46 · ${p}%`; $("learnCount").textContent=`${n} / 46 완료`;$("statLearned").textContent=n;$("statAccuracy").textContent=total?Math.round(saved.right/total*100)+"%":"—";$("statAttempts").textContent=total;$("recordPercent").textContent=p+"%";$("recordBar").style.width=p+"%"}
+function renderGroups(){ $("kanaGroups").innerHTML=groups.map(([name,items])=>`<div class="card"><div class="rowhead"><strong>${name}</strong><span class="small">${items.filter(x=>saved.learned.includes(x[0])).length}/${items.length}</span></div><div class="grid">${items.map(x=>`<button class="kana ${saved.learned.includes(x[0])?'learned':''}" data-k="${x[0]}"><span class="jp">${x[0]}</span><span class="ro">${x[1]}</span></button>`).join("")}</div></div>`).join("");document.querySelectorAll(".kana").forEach(b=>b.onclick=()=>{let k=b.dataset.k;if(!saved.learned.includes(k))saved.learned.push(k);persist();renderGroups()})}
+function showStudy(){let x=all[studyPos];$("studyKana").textContent=x[0];$("studyRo").textContent=x[1]+" · "+x[2];$("studyIndex").textContent=(studyPos+1)+" / 46"}
+function nextStudy(){studyPos=(studyPos+1)%46;showStudy()}
+function newQuiz(){quizItem=all[Math.floor(Math.random()*all.length)];answered=false;$("quizQuestion").textContent=quizMode===0?quizItem[0]:quizItem[2];$("quizMode").textContent=quizMode===0?"일본어 → 발음":"발음 → 일본어";$("quizFeedback").textContent="정답을 선택하세요.";let pool=[quizItem];while(pool.length<4){let x=all[Math.floor(Math.random()*all.length)];if(!pool.some(y=>y[0]===x[0]))pool.push(x)}pool.sort(()=>Math.random()-.5);$("quizChoices").innerHTML=pool.map(x=>`<button class="choice" data-answer="${quizMode===0?x[2]:x[0]}">${quizMode===0?x[2]:x[0]}</button>`).join("");document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>answer(b))}
+function answer(btn){if(answered)return;answered=true;let correct=quizMode===0?quizItem[2]:quizItem[0],ok=btn.dataset.answer===correct;if(ok)saved.right++;else saved.wrong++;document.querySelectorAll(".choice").forEach(b=>{if(b.dataset.answer===correct)b.classList.add("correct");else if(b===btn)b.classList.add("wrong");b.disabled=true});$("quizFeedback").textContent=ok?"정답이에요! 잘했어요.":"아쉬워요. 정답은 "+correct+" 입니다.";if(!saved.learned.includes(quizItem[0])&&ok)saved.learned.push(quizItem[0]);persist();renderGroups()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab,.panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active");if(b.dataset.tab==="quiz")newQuiz()});
+$("reveal").onclick=()=>{$("studyRo").style.opacity="1";$("studyRo").textContent=all[studyPos][1]+" · "+all[studyPos][2]};
+$("markLearned").onclick=()=>{let k=all[studyPos][0];if(!saved.learned.includes(k))saved.learned.push(k);persist();renderGroups();nextStudy()};
+$("nextStudy").onclick=nextStudy;$("nextQuestion").onclick=newQuiz;$("switchMode").onclick=()=>{quizMode=1-quizMode;newQuiz()};
+$("reset").onclick=()=>{if(window.confirm("학습 기록과 퀴즈 점수를 모두 초기화할까요?")){saved={learned:[],right:0,wrong:0};persist();renderGroups()}};
+$("wordList").innerHTML=words.map(w=>`<div class="word"><div><div class="wordjp">${w[0]}</div><div class="small">${w[1]}</div></div><div class="wordmeaning">${w[2]}</div></div>`).join("");
+renderGroups();updateStats();showStudy();newQuiz();
+</script>
+</body>
+</html>
